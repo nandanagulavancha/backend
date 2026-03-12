@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: preferences-backend
+    runtime: node
+    plan: starter
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_MAX_POOL_SIZE
+        value: "10"
+      - key: DB_IDLE_TIMEOUT_MS
+        value: "10000"
+      - key: DB_CONNECTION_TIMEOUT_MS
+        value: "5000"
